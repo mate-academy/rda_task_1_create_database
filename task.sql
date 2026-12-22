@@ -6,7 +6,8 @@ CREATE TABLE Products (
     Name VARCHAR(50),
     Description VARCHAR(100),
     Price INT,
-    WarehouseAmount INT
+    WarehouseAmount INT,
+    PRIMARY KEY (ID)
 );
 
 CREATE TABLE Customers (
@@ -14,7 +15,8 @@ CREATE TABLE Customers (
     FirstName VARCHAR(50),
     LastName VARCHAR(50),
     Email VARCHAR(100),
-    Address VARCHAR(100)
+    Address VARCHAR(100),
+    PRIMARY KEY (ID)
 );
 
 CREATE TABLE Orders (
@@ -23,7 +25,8 @@ CREATE TABLE Orders (
     Date DATE,
     FOREIGN KEY (CustomerID) 
     REFERENCES Customers(ID)
-    ON DELETE SET NULL
+    ON DELETE SET NULL,
+    PRIMARY KEY (ID)
 );
 
 CREATE TABLE OrderItems (
@@ -36,4 +39,5 @@ CREATE TABLE OrderItems (
     FOREIGN KEY (ProductID)
     REFERENCES Products(ID)
     ON DELETE SET NULL
+    PRIMARY KEY (ID)
 );
